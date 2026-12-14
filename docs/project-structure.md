@@ -107,7 +107,7 @@ data/                            שכבת הנתונים. ה-ViewModels מדבר
 ui/                              מסכים. לכל מסך ViewModel משלו (MVVM)
 ├── ViewModelFactory.java        יוצר את כל ה-ViewModels עם ה-Repositories שלהם
 ├── auth/
-│   ├── SplashActivity.java
+│   ├── SplashActivity.java      + SplashViewModel.java
 │   ├── LoginActivity.java       + LoginViewModel.java
 │   └── RegisterActivity.java    + RegisterViewModel.java
 ├── main/
@@ -178,10 +178,11 @@ drawable/                 אייקונים
 app/src/main/AndroidManifest.xml   מסכים, receivers, הרשאות:
                                    INTERNET, ACCESS_NETWORK_STATE, POST_NOTIFICATIONS,
                                    RECEIVE_BOOT_COMPLETED; supportsRtl="true"
-                                   (כרגע מינימלי: רק <application>. כל רכיב נוסף ביחד עם הקובץ שלו)
-app/build.gradle.kts               תלויות. כרגע: AppCompat, Material, Lifecycle, JUnit.
-                                   בהמשך: Room, WorkManager, Firebase — כל אחת עם השיעור שלה
-app/google-services.json           ההגדרות של Firebase — לא נכנס ל-git
+                                   (כרגע: 6 המסכים והרשאת INTERNET. כל רכיב נוסף ביחד עם הקובץ שלו)
+app/build.gradle.kts               תלויות. כרגע: AppCompat, Material, Lifecycle, JUnit, Firebase Auth.
+                                   בהמשך: Room, WorkManager, Firestore — כל אחת עם השיעור שלה
+app/google-services.json           ההגדרות של Firebase — לא נכנס ל-git. כל מפתח מוריד אותו
+                                   מ-Firebase console (ראו docs/learning/05-firebase-auth.md)
 ```
 
 ## בדיקות: `app/src/test/java/com/yuval/tashchetz/`

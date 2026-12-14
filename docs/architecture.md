@@ -6,6 +6,7 @@
 |---|---|---|
 | `SplashActivity` | Activity | טעינה, בדיקת התחברות |
 | `LoginActivity` | Activity | התחברות (Firebase Auth) — נדרש כדי לשמור התקדמות אישית במאגר |
+| `RegisterActivity` | Activity | הרשמה: שם תצוגה, אימייל וסיסמה (Firebase Auth) |
 | `MainActivity` | Activity + ניווט תחתון | מארח את ה-Fragments הראשיים |
 | `HomeFragment` | Fragment | "תשחץ הבא" לפי גודל (10×10 / 15×15), המשך תשחץ פתוח |
 | `LearnFragment` | Fragment | תשחץ לימודי לפי נושא שהמשתמש מקליד |

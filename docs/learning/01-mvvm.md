@@ -112,7 +112,7 @@ public class GameActivity extends AppCompatActivity {
         gridView = findViewById(R.id.arrow_grid);
 
         // לא "new GameViewModel" — ה-Provider מחזיר את אותו מופע גם אחרי סיבוב מסך
-        viewModel = new ViewModelProvider(this, new GameViewModelFactory(this))
+        viewModel = new ViewModelProvider(this, new ViewModelFactory())
                 .get(GameViewModel.class);
 
         // 1. מאזינים למצב ומציגים אותו
@@ -139,7 +139,7 @@ public class GameActivity extends AppCompatActivity {
 שים לב מה **אין** ב-Activity: אין בדיקה אם התשחץ נפתר, אין גישה ל-Firestore, אין לוגיקה בכלל. היא רק מחברת את המסך ל-ViewModel.
 
 ### למה צריך Factory
-ל-`GameViewModel` יש בנאי שמקבל `PuzzleRepository`. ה-`ViewModelProvider` לא יודע לבד מה להעביר לבנאי, אז כותבים מחלקה קטנה, `GameViewModelFactory`, שיודעת ליצור את ה-ViewModel עם הפרמטרים הנכונים.
+ל-`GameViewModel` יש בנאי שמקבל `PuzzleRepository`. ה-`ViewModelProvider` לא יודע לבד מה להעביר לבנאי, אז כותבים מחלקה, `ViewModelFactory`, שיודעת ליצור את ה-ViewModel עם הפרמטרים הנכונים. יש Factory אחד לכל ה-ViewModels באפליקציה (ראו שיעור 5).
 
 ## מה קורה בסיבוב מסך, צעד אחרי צעד
 1. המשתמש באמצע תשחץ ומסובב את הטלפון.

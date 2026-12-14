@@ -1,12 +1,13 @@
 # פרויקט תשחץ AI — אנדרואיד (Java), פרויקט גמר 5 יח"ל
 
 ## Next Steps
+**דחוף — התחברות והרשמה עם Firebase Auth (2026-12-14, לבקשת המורה):** הקוד נכתב, **אבל לא נבנה**: בענן אין גישה ל-Android SDK ול-Google Maven. נשאר למשתמש, במחשב שלו: ליצור פרויקט ב-Firebase console, להוסיף אפליקציית Android ‏`com.yuval.tashchetz`, לשים את `google-services.json` ב-`app/`, להפעיל Email/Password ב-Authentication, ואז Sync, Build ו-Run. ההוראות בשיעור 05. אם `firebaseBom = "34.0.0"` או `googleServices = "4.4.2"` נכשלים — לעדכן לגרסה שמציע Android Studio.
+
 0. **סקיצת מסכים להצגה למורה (2026-11-04)** — נבנתה. כל המסכים ניתנים לניווט, עם נתוני placeholder. חובות שנשארו מהסקיצה, לטפל בהם כשכל מסך נבנה באמת:
-   - טקסטים כתובים ישירות ב-layouts — להעביר ל-`strings.xml`.
+   - טקסטים כתובים ישירות ב-layouts — להעביר ל-`strings.xml`. (Login, Register, כפתור ההתנתקות והברכה בבית כבר הועברו.)
    - רשימות ממולאות ב-`LinearLayout` ממערכי placeholder ב-Fragments — להחליף ב-RecyclerView + Adapters.
-   - אין ViewModels במסכים — להוסיף לפי MVVM.
+   - אין ViewModels במסכים — להוסיף לפי MVVM. (יש כבר ל-Splash, ל-Login, ל-Register, לבית ולהגדרות.)
    - `GameActivity`: הגריד הוא מלבן placeholder, המקלדת לא מקלידה. לחיצה על פס ההגדרה פותחת את דיאלוג הסיום (רק להדגמה).
-   - `android:layoutDirection="rtl"` על השורש של כל layout — כדי שהעברית תוצג נכון גם כששפת המכשיר אנגלית.
    - אין שיעור על Activities/Fragments/ניווט — לכתוב כשהמסכים נבנים באמת.
 1. מחלקות ה-model, לפי תוכנית מאושרת ב-4 שלבים, כל שלב עם בדיקות וחלק בשיעור `docs/learning/04-model.md`:
    - ~~שלב 1: enums~~ — הושלם.
@@ -17,8 +18,8 @@
    אחר כך: `ArrowGridGenerator` עם שיעור משלו.
 2. כשמוסיפים ל-Manifest רכיב (Activity, Receiver, הרשאה) או ספרייה ל-Gradle — לעשות זאת רק ביחד עם הקובץ שצריך אותם, ולהסביר.
 3. ליישב אי-התאמות קטנות במסמכים:
-   - בשיעור 01 מופיע `GameViewModelFactory`, ובמבנה יש רק `ViewModelFactory` אחד.
-   - `RegisterActivity` מופיע ב-`project-structure.md` אבל לא בטבלת המסכים ב-`architecture.md`.
+   - `RoomSyncListener` מופיע ב-`architecture.md` תחת `data/remote`, אבל לא ב-`project-structure.md`.
+   - בשיעור 04, בתרשים הקואורדינטות, "שלום" מופיע עם ם סופית — בגריד אין סופיות.
 4. פתוח: ספק ה-AI וכמות היצירה מראש — מחכים לתקציב.
 
 ## מסמכי ייחוס
@@ -59,6 +60,11 @@
 - `GameRoom`, `UserProfile`, `ScoreEntry`, `Achievement` נדחו עד Firestore והמסכים שלהן — לא לכתוב קוד שאין לו עדיין שימוש.
 - `Arrow` שומר היסט של משבצת ההתחלה ו-`Direction`; `isBent()` מחושב (היסט ≠ צעד הכיוון) ולא נשמר כשדה.
 - **שפה עיצובית (סקיצה):** Material 3, רקע "נייר" חם (`#F7F4EE`), כחול דיו (`#2B3A67`) כצבע ראשי, ענבר (`#F2A541`) להדגשות, כרטיסים לבנים מעוגלים (20dp) עם קו דק. במסך המשחק: פס הגדרה גדול מעל הגריד, ומקלדת עברית מותאמת בלי סופיות (הגריד בלי סופיות). הסיבה: מראה של תשחץ על נייר, ניגודיות גבוהה וקריאות; ההגדרה בגדול פותרת את בעיית הטקסט הקטן במשבצות.
+- **Firebase:** גרסאות דרך Firebase BoM (‏`platform(libs.firebase.bom)`), כך שלספריות Firebase אין גרסה משלהן. הסיבה: גרסאות מתואמות כשיתווסף Firestore. `google-services.json` לא נכנס ל-git.
+- **שכבת ההתחברות:** `AuthDataSource` הוא המחלקה היחידה שמכירה את `FirebaseAuth` ומתרגם חריגות להודעות; `AuthRepository` רק מעביר הלאה כרגע, ובהמשך גם ייצור את מסמך המשתמש ב-Firestore בהרשמה. שם התצוגה נשמר בפרופיל של Firebase Auth (‏`UserProfileChangeRequest`), עדיין בלי Firestore.
+- **הודעות שגיאה עוברות כ-`@StringRes int`** (ב-`RepositoryCallback.onFailure` וב-LiveData של ה-ViewModels), לא כ-`String`. הסיבה: ל-ViewModel אסור להחזיק `Context`, ובלעדיו אי אפשר לקרוא את `strings.xml`.
+- `RepositoryCallback<T>` גנרי; `Void` כשאין תוצאה.
+- `ViewModelFactory` אחד לכל האפליקציה (לא Factory לכל ViewModel). גם ל-Splash יש ViewModel (`SplashViewModel`, נוסף למבנה), כדי שה-View לא תיגש לנתונים ישירות.
 - בדיקות יחידה ב-JUnit 4, ברירת המחדל של אנדרואיד (`junit:junit:4.13.2`) — כדי שה-template הרגיל של Android Studio יעבוד בלי הגדרות נוספות.
 
 ## דרך עבודה
@@ -76,3 +82,4 @@
 - **2026-11-03** (המשך): לבקשת המשתמש — כל ההערות בקוד תורגמו לאנגלית, והוסרו מהן ההערות "נכתב בעזרת AI". נוסף `docs/ai-usage.md` כתיעוד המרכזי של שימוש ב-AI. קבועי הניקוד ב-`HebrewNormalizer` נכתבו כ-`0x0591`/`0x05C7` (קודם נשמרו כתווים בלתי נראים).
 - **2026-11-03** (המשך): אושרה תוכנית ה-model (4 שלבים). שלב 1 הושלם: `Direction`, `Arrow`, `PuzzleSize`, `PuzzleSource`, `Difficulty` (חדש) + `ArrowTest` (8 בדיקות). סה"כ 18/18 בדיקות עוברות. שיעור 04, חלק א' (enums וקואורדינטות). `architecture.md` ו-`project-structure.md` עודכנו.
 - **2026-11-03** (המשך): המשתמש צריך להגיש סקיצה למורה מחר — הלוגיקה הושהתה (שלב 2 של ה-model ממתין). נבנו כל המסכים: Splash, התחברות, הרשמה, מסך ראשי עם 5 טאבים (בית, לימוד, יומי, חברים, פרופיל), מסך משחק (פס הגדרה, placeholder לגריד, מקלדת עברית), הגדרות, וארבעה דיאלוגים. ניווט עובד בין כולם. ה-APK נבנה, 18/18 בדיקות עוברות.
+- **2026-12-14** (ענן): נסרק כל הפרויקט. לבקשת המורה — Login ו-Register עובדים עם Firebase Auth לפי MVVM (DataSource → Repository → ViewModel → Activity), Splash מדלג על ההתחברות אם המשתמש כבר מחובר, דף הבית מברך בשם מ-Firebase, וכפתור ההתנתקות בהגדרות מתנתק באמת. שיעור 05. תוקנו אי-ההתאמות `GameViewModelFactory` ו-`RegisterActivity`. **לא נבנה ולא נבדק במכשיר** — אין SDK בענן; מחכה ל-`google-services.json` במחשב המשתמש.

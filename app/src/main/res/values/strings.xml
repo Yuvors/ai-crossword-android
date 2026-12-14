@@ -6,4 +6,35 @@
     <string name="tab_daily">יומי</string>
     <string name="tab_multiplayer">חברים</string>
     <string name="tab_profile">פרופיל</string>
+
+    <!-- Login and registration -->
+    <string name="hint_name">שם תצוגה</string>
+    <string name="hint_email">אימייל</string>
+    <string name="hint_password">סיסמה</string>
+    <string name="hint_password_confirm">אימות סיסמה</string>
+    <string name="login_title">שלום שוב 👋</string>
+    <string name="login_subtitle">התחבר כדי להמשיך מאיפה שעצרת</string>
+    <string name="login_button">התחברות</string>
+    <string name="login_to_register">אין לך חשבון? להרשמה</string>
+    <string name="register_title">יצירת חשבון</string>
+    <string name="register_subtitle">ההתקדמות שלך תישמר בכל מכשיר</string>
+    <string name="register_button">הרשמה</string>
+    <string name="register_to_login">כבר יש לך חשבון? להתחברות</string>
+    <string name="logout_button">התנתקות</string>
+
+    <!-- Errors shown under the login and registration fields -->
+    <string name="error_empty_fields">יש למלא את כל השדות</string>
+    <string name="error_wrong_credentials">אימייל או סיסמה שגויים</string>
+    <string name="error_invalid_email">כתובת האימייל לא תקינה</string>
+    <string name="error_email_in_use">כבר קיים חשבון עם האימייל הזה</string>
+    <string name="error_weak_password">הסיסמה צריכה להכיל לפחות 6 תווים</string>
+    <string name="error_passwords_differ">הסיסמאות לא זהות</string>
+    <string name="error_no_network">אין חיבור לאינטרנט. נסה שוב</string>
+    <string name="error_too_many_attempts">יותר מדי ניסיונות. נסה שוב בעוד כמה דקות</string>
+    <string name="error_unknown">משהו השתבש. נסה שוב</string>
+
+    <!-- Home tab -->
+    <string name="home_greeting">שלום, %1$s</string>
+    <string name="home_greeting_no_name">שלום!</string>
+    <string name="home_subtitle">מוכן לתשחץ הבא?</string>
 </resources>

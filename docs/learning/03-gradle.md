@@ -54,7 +54,7 @@ dependencies {
 - `libs.appcompat` — שם מקוצר מתוך `libs.versions.toml`. כדי לעדכן גרסה משנים מספר אחד בקטלוג.
 
 ## למה יש ספריות "בסיס" בלבד
-כרגע יש רק AppCompat, Material, Lifecycle (ל-MVVM) ו-JUnit. Room, WorkManager ו-Firebase ייכנסו כל אחת כשנגיע לנושא שלה, יחד עם שיעור. ככה כל שורה בקובץ מוכרת לך. ל-Firebase צריך גם את `google-services.json`, שעדיין לא קיים.
+כרגע יש רק AppCompat, Material, Lifecycle (ל-MVVM) ו-JUnit. Room, WorkManager ו-Firebase ייכנסו כל אחת כשנגיע לנושא שלה, יחד עם שיעור. ככה כל שורה בקובץ מוכרת לך. ל-Firebase צריך גם את `google-services.json`. (עדכון: Firebase Auth נוסף בשיעור 5.)
 
 ## ה-Wrapper (`gradlew`)
 `gradlew` הוא סקריפט קטן שמוריד ומריץ **בדיוק** את גרסת Gradle שכתובה ב-`gradle/wrapper/gradle-wrapper.properties` (כאן: 9.3.1). ככה הפרויקט נבנה אותו דבר בכל מחשב, גם בלי להתקין Gradle מראש. הקבצים הועתקו מ-SchoolQuest, שבו אותה גרסה כבר עבדה.

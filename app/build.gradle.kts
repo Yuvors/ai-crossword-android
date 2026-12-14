@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    // Needs app/google-services.json (downloaded from the Firebase console, not in git)
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -32,6 +34,10 @@ dependencies {
     // MVVM: ViewModel and LiveData
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
+
+    // Firebase: the BoM picks matching versions; Auth is login and registration with email and password
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
 
     // Unit tests that run on the computer, without an emulator
     testImplementation(libs.junit)

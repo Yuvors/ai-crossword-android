@@ -7,6 +7,8 @@ appcompat = "1.7.0"
 material = "1.12.0"
 lifecycle = "2.8.7"
 junit = "4.13.2"
+googleServices = "4.4.2"
+firebaseBom = "34.0.0"
 
 [libraries]
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -14,6 +16,11 @@ material = { group = "com.google.android.material", name = "material", version.r
 lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
 lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycle" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+# Firebase: the BoM sets the versions of all Firebase libraries, so they have none of their own
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+# Reads app/google-services.json and connects the app to the Firebase project
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
